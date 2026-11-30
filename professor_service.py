@@ -21,3 +21,18 @@ def cadastrar(nome, email, titulação):
              "email": email, "titulação": titulação}
     lista_professor.append(professor)
     return professor
+
+def buscar(id_professor):
+    # Procura na lista o registro com o id informado
+    for professor in lista_professor:
+        if professor["id"] == id_professor:
+            return professor
+    return None
+
+def editar(id_professor, nome, email, titulação):
+    professor = buscar(id_professor)
+    if professor is not None:
+        professor["nome"] = nome
+        professor["email"] = email
+        professor["titulação"] = titulação
+    return professor

@@ -124,6 +124,13 @@ def listar_professor():
 def novo_professor():
     return render_template("professor/form.html",professor=None)
 
+@app.route("/professor/<int:id_professor>/editar")
+def editar_professor(id_professor):
+    professor = professor_service.buscar(id_professor)
+    if professor is None:
+        return redirect("/professor/")
+    return render_template("professor/form.html", professor=professor)
+
 @app.route("/professor/salvar", methods=["POST"])
 def salvar_professor():
     id_professor = request.form["id"]
@@ -132,6 +139,8 @@ def salvar_professor():
     titulação = request.form["titulação"]
     if id_professor == "":
       professor_service.cadastrar(nome, email, titulação)
+    else:
+        professor_service.editar(int(id_professor), nome, email, titulação)
     return redirect("/professor/")
 
 
