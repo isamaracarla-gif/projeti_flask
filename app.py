@@ -104,6 +104,12 @@ def salvar_disciplina():
        disciplina_service.cadastrar(nome, carga, semestre)
     return redirect("/disciplina/")
 
+    if id_disciplina == "":
+        disciplina_service.cadastrar(nome, carga, semestre)
+    else:
+        disciplina_service.editar(int(id_disciplina), nome, carga, semestre)
+    return redirect("/disciplina/")
+
    #PROFESSOR
 @app.route("/professor/")
 def listar_professor():
