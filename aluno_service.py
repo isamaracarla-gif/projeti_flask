@@ -22,3 +22,18 @@ def cadastrar(nome, telefone):
              "telefone": telefone}
     lista_aluno.append(aluno)
     return aluno
+
+def buscar(id_aluno):
+    # Procura na lista o registro com o id informado
+    for aluno in lista_aluno:
+        if aluno["id"] == id_aluno:
+            return aluno
+    return None
+
+def editar(id_aluno, nome, telefone, cidade):
+    aluno = buscar(id_aluno)
+    if aluno is not None:
+        aluno["nome"] = nome
+        aluno["telefone"] = telefone
+        aluno["cidade"] = cidade
+    return aluno

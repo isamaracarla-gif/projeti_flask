@@ -43,6 +43,13 @@ def listar_alunos():
     alunos = aluno_service.listar()
     return render_template("aluno/listar.html", alunos=alunos)
 
+@app.route("/aluno/<int:id_aluno>/editar")
+def editar_aluno(id_aluno):
+    aluno = aluno_service.buscar(id_aluno)
+    if aluno is None:
+        return redirect("/aluno/")
+    return render_template("aluno/form.html", aluno=aluno)
+
 @app.route("/curso/")
 def listar_cursos():
     cursos = curso_service.listar()
@@ -60,6 +67,8 @@ def salvar_aluno():
     cidade = request.form["cidade"]
     if id_aluno == "":
         aluno_service.cadastrar(nome, telefone, cidade)
+    else:
+        aluno_service.editar(int(id_aluno), nome, telefone, cidade)
     return redirect("/aluno/")
 
 @app.route("/curso/novo")
