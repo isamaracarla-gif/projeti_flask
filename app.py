@@ -110,7 +110,7 @@ def salvar_disciplina():
     if id_disciplina == "":
        disciplina_service.cadastrar(nome, carga, semestre)
     else:
-        aluno_service.editar(int(id_aluno), nome, telefone, cidade)
+        disciplina_service.editar(int(id_disciplina), nome, carga, semestre)
     return redirect("/disciplina/")
 
 
