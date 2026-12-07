@@ -33,3 +33,9 @@ def editar(id_curso, nome, area):
         curso["nome"] = nome
         curso["area"] = area
     return curso
+
+def remover(id_curso):
+    curso = buscar(id_curso)
+    if curso is not None:
+        lista_curso.remove(curso)
+    return curso

@@ -72,7 +72,7 @@ def salvar_aluno():
         aluno_service.editar(int(id_aluno), nome, telefone, cidade)
     return redirect("/aluno/")
 
-@app.route("/aluno/<int:id_aluno>/remover", methods=["post"])
+@app.route("/aluno/<int:id_aluno>/remover", methods=["POST"])
 def remover_aluno(id_aluno):
     aluno_service.remover(id_aluno)
     return redirect("/aluno/")     
@@ -103,6 +103,11 @@ def salvar_curso():
        curso_service.cadastrar(nome, area)
     else:
         curso_service.editar(int(id_curso), nome, area)
+    return redirect("/curso/")
+
+@app.route("/curso/<int:id_curso>/remover", methods=["POST"])
+def remover_curso(id_curso):
+    curso_service.remover(id_curso)
     return redirect("/curso/")
 
 #DISCIPLINA
