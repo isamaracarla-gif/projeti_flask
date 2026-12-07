@@ -139,6 +139,10 @@ def salvar_disciplina():
         disciplina_service.editar(int(id_disciplina), nome, carga, semestre)
     return redirect("/disciplina/")
 
+@app.route("/disciplina/<int:id_disciplina>/remover", methods=["POST"])
+def remover_disciplina(id_disciplina):
+    disciplina_service.remover(id_disciplina)
+    return redirect("/disciplina/")
 
 #PROFESSOR
 @app.route("/professor/")
