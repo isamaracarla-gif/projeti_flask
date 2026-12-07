@@ -31,8 +31,8 @@
               <td>{{ curso.nome }}</td>
               <td>{{ curso.area }}</td>
               <td><a href="/curso/{{ curso.id }}/editar" class="btn btn-outline-primary btn-sm">Editar</a></td>
-              <form action="/curso/{{ curso.id }}/remover" method="post" class="d-inline" onsubmit="return confirm('Confirma a remoção?')">
-                <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button></form>
+              <td><form action="/curso/{{ curso.id }}/remover" method="post" class="d-inline" onsubmit="return confirm('Confirma a remoção?')">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button></form></td>
             </tr>
             {% else %}
             <tr>
