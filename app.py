@@ -78,6 +78,11 @@ def remover_aluno(id_aluno):
     return redirect("/aluno/")     
 
 #CURSO
+@app.route("/curso/")
+def listar_cursos():
+    cursos = curso_service.listar()
+    return render_template("curso/listar.html", cursos=cursos)
+
 @app.route("/curso/novo")
 def novo_curso():
     return render_template("curso/form.html",curso=None)
