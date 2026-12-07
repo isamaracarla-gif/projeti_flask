@@ -56,11 +56,6 @@ def editar_aluno(id_aluno):
         return redirect("/aluno/")
     return render_template("aluno/form.html", aluno=aluno)
 
-@app.route("/curso/")
-def listar_cursos():
-    cursos = curso_service.listar()
-    return render_template("curso/listar.html", cursos=cursos)
-
 @app.route("/aluno/novo")
 def novo_aluno():
     return render_template("aluno/form.html", aluno=None)
@@ -77,7 +72,7 @@ def salvar_aluno():
         aluno_service.editar(int(id_aluno), nome, telefone, cidade)
     return redirect("/aluno/")
 
-@app.route("/aluno/<int:id_aluno>/remover", methods=["POST"])
+@app.route("/aluno/<int:id_aluno>/remover", methods=["post"])
 def remover_aluno(id_aluno):
     aluno_service.remover(id_aluno)
     return redirect("/aluno/")     
