@@ -173,6 +173,10 @@ def salvar_professor():
         professor_service.editar(int(id_professor), nome, email, titulação)
     return redirect("/professor/")
 
+@app.route("/disciplina/<int:id_disciplina>/remover", methods=["POST"])
+def remover_disciplina(id_disciplina):
+    disciplina_service.remover(id_disciplina)
+    return redirect("/disciplina/")
 
 
 
