@@ -11,18 +11,22 @@ app = Flask(__name__)
 def index():
     return render_template("index.html", titulo="Minha primeira aplicação Flask")
 
+#SOBRE
 @app.route("/sobre")
 def sobre():
     return render_template("sobre.html")
 
+#OLA/NOME
 @app.route("/ola/<nome>")
 def ola(nome):
     return render_template("ola.html", nome=nome)
 
+#IDADE
 @app.route("/idade/<int:idade>")
 def idade(idade):
     return render_template("idade.html", idade=idade)
 
+#DISCIPLINAS
 @app.route("/disciplinas")
 def disciplinas():
     lista = ["Programação Web", "Banco de Dados",
@@ -30,6 +34,7 @@ def disciplinas():
     return render_template("disciplinas.html",
                            disciplinas=lista)
 
+#TABUADA
 @app.route("/tabuada/<int:n>")
 def tabuada(n):
     return render_template("tabuada.html", n=n)
@@ -38,6 +43,7 @@ def tabuada(n):
 def tabuadas():
     return render_template("tabuadas.html")
 
+#ALUNO
 @app.route("/aluno/")
 def listar_alunos():
     alunos = aluno_service.listar()
@@ -71,6 +77,12 @@ def salvar_aluno():
         aluno_service.editar(int(id_aluno), nome, telefone, cidade)
     return redirect("/aluno/")
 
+@app.route("/aluno/<int:id_aluno>/remover", methods=["POST"])
+def remover_aluno(id_aluno):
+    aluno_service.remover(id_aluno)
+    return redirect("/aluno/")     
+
+#CURSO
 @app.route("/curso/novo")
 def novo_curso():
     return render_template("curso/form.html",curso=None)
@@ -123,7 +135,7 @@ def salvar_disciplina():
     return redirect("/disciplina/")
 
 
-   #PROFESSOR
+#PROFESSOR
 @app.route("/professor/")
 def listar_professor():
     professores = professor_service.listar()
