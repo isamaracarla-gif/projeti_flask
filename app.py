@@ -129,7 +129,7 @@ def listar_disciplina():
 @app.route("/disciplina/relatorio")
 def relatorio_disciplina():
     disciplinas = disciplina_service.listar()
-    return render_template("discplina/relatorio.html", disciplinas=disciplinas)
+    return render_template("disciplina/relatorio.html", disciplinas=disciplinas)
 
 @app.route("/disciplina/novo")
 def novo_disciplina():
