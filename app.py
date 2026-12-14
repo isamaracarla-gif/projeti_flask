@@ -88,6 +88,11 @@ def listar_cursos():
     cursos = curso_service.listar()
     return render_template("curso/listar.html", cursos=cursos)
 
+@app.route("/curso/relatorio")
+def relatorio_curso():
+    cursos = curso_service.listar()
+    return render_template("curso/relatorio.html", cursos=cursos)
+
 @app.route("/curso/novo")
 def novo_curso():
     return render_template("curso/form.html",curso=None)
