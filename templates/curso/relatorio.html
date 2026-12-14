@@ -25,7 +25,7 @@
       <div class="card-body p-0">
         <table id="tabela" class="table table-striped table-hover mb-0">
           <thead class="table-dark">
-            <tr><th>Id</th><th>Nome</th><th>Aréa</th><th>Ações</th></tr>
+            <tr><th>Id</th><th>Nome</th><th>Aréa</th></tr>
           </thead>
           <tbody>
             {% for curso in cursos %}
@@ -33,7 +33,6 @@
               <td>{{ curso.id }}</td>
               <td>{{ curso.nome }}</td>
               <td>{{ curso.area }}</td>
-              <td>{{ curso.acoes }}</td>
             </tr>
             {% else %}
             <tr>
