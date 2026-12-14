@@ -14,7 +14,7 @@
       <h1 class="h3 mb-0">Relatório de Curso</h1>
       <div>
             <a href="/curso/novo" class="btn btn-primary btn-sm">Novo curso</a>
-            <a href="/aluno/" class="btn btn-outline-secondary btn-sm">Voltar</a>
+            <a href="/curso/" class="btn btn-outline-secondary btn-sm">Voltar</a>
             <a href="/" class="btn btn-outline-secondary btn-sm">Voltar ao início</a>
         </div>
         <div class="mb-3">
@@ -43,7 +43,7 @@
             </tr>
             {% else %}
             <tr>
-              <td colspan="4" class="text-center">Nenhum aluno cadastrado.</td>
+              <td colspan="4" class="text-center">Nenhum curso cadastrado.</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -59,10 +59,10 @@
         function gerarPDF(orientacao) {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: orientacao });
-            doc.text("Relatório de Alunos", 14, 15);
+            doc.text("Relatório de Cursos", 14, 15);
             doc.text("Emitido em " + new Date().toLocaleString("pt-BR"), 14, 22);
             doc.autoTable({ html: "#tabela", startY: 28 });
-            doc.save("relatorio-alunos.pdf");
+            doc.save("relatorio-curso.pdf");
         }
     </script>
 </body>
