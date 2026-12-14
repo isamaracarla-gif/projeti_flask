@@ -56,6 +56,11 @@ def editar_aluno(id_aluno):
         return redirect("/aluno/")
     return render_template("aluno/form.html", aluno=aluno)
 
+@app.route("/aluno/relatorio")
+def relatorio_aluno():
+    alunos = aluno_service.listar()
+    return render_template("aluno/relatorio.html", alunos=alunos)
+
 @app.route("/aluno/novo")
 def novo_aluno():
     return render_template("aluno/form.html", aluno=None)
