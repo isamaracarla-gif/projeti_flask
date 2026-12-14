@@ -168,6 +168,11 @@ def listar_professor():
     professores = professor_service.listar()
     return render_template("professor/listar.html", professores=professores)
 
+@app.route("/professor/relatorio")
+def relatorio_professor():
+    professores = professor_service.listar()
+    return render_template("professor/relatorio.html", professores=professores)
+
 @app.route("/professor/novo")
 def novo_professor():
     return render_template("professor/form.html",professor=None)
