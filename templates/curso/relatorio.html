@@ -28,16 +28,16 @@
             <tr><th>Id</th><th>Nome</th><th>Aréa</th><th>Ações</th></tr>
           </thead>
           <tbody>
-            {% for aluno in alunos %}
+            {% for curso in cursos %}
             <tr>
               <td>{{ curso.id }}</td>
               <td>{{ curso.nome }}</td>
               <td>{{ curso.area }}</td>
-              <td>{{ aluno.acoes }}</td>
+              <td>{{ curso.acoes }}</td>
             </tr>
             {% else %}
             <tr>
-              <td colspan="4" class="text-center">Nenhum aluno cadastrado.</td>
+              <td colspan="4" class="text-center">Nenhum curso cadastrado.</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -45,7 +45,7 @@
       </div>
     </div>
 
-    <p class="text-muted mt-2">Total: {{ curso|length }} aluno(s)</p>
+    <p class="text-muted mt-2">Total: {{ curso|length }} curso(s)</p>
 
   </div>
 
